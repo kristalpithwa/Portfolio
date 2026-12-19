@@ -25,8 +25,8 @@ import {
   SiReact,
   SiExpo,
   SiXcode,
-  SiNodedotjs,
-  SiExpress,
+  SiPython,
+  SiFastapi,
   SiNextdotjs,
   SiTypescript,
   SiJavascript,
@@ -47,6 +47,7 @@ import {
   FAQItem,
   AvailablePlatformsSection,
   ClientFeedbackSection,
+  CurrentlyWorkingOnSection,
 } from "@/types";
 
 /**
@@ -305,22 +306,22 @@ export const techStackSection = {
       title: "Frontend & Backend Ecosystem",
       icon: FiLayout,
       description:
-        "Building full-stack web architectures with high-performance React/Next.js interfaces and robust Node.js/Express services.",
+        "Building full-stack web architectures with high-performance React/Next.js interfaces and robust Python/FastAPI services.",
       accent: "from-purple-500/20 via-indigo-500/10 to-transparent",
       border: "border-purple-500/30",
       skills: [
         { name: "React", level: "Expert", icon: SiReact, color: "#61DAFB" },
         {
-          name: "Node.js",
+          name: "Python",
           level: "Expert",
-          icon: SiNodedotjs,
-          color: "#5FA04E",
+          icon: SiPython,
+          color: "#3776AB",
         },
         {
-          name: "Express.js",
+          name: "FastAPI",
           level: "Expert",
-          icon: SiExpress,
-          color: "#FFFFFF",
+          icon: SiFastapi,
+          color: "#009688",
         },
         {
           name: "Next.js",
@@ -383,7 +384,8 @@ export const fallingBubbleTech: string[] = [
   "Android",
   "Firebase",
   "Git",
-  "Node.js",
+  "Python",
+  "FastAPI",
   "GraphQL",
   "Swift",
   "Kotlin",
@@ -391,6 +393,30 @@ export const fallingBubbleTech: string[] = [
   "REST API",
   "Docker",
 ];
+
+/**
+ * 🚧 Currently Working On
+ */
+export const currentlyWorkingOnSection: CurrentlyWorkingOnSection = {
+  sectionTag: "Currently Building",
+  subtitleTag: "Active Project",
+  title: "Currently Working On",
+  highlight: "GST Analyzer",
+  projectName: "GST Analyzer",
+  tagline: "AI-Powered GST Risk Monitoring & GSTR-2B Reconciliation",
+  description:
+    "Building an automated GST diagnostics and reconciliation platform that cross-references purchase registers against GSTR-2B filings, quantifies Input Tax Credit (ITC) exposure, and tracks supplier filing compliance.",
+  url: "https://www.gstanalyzer.com",
+  status: "In Active Development",
+  image: "/images/gstanalyzer-preview.png",
+  highlights: [
+    "Automated GSTR-2B vs. Purchase Register Matching",
+    "Input Tax Credit (ITC) Risk Quantification & Scoring",
+    "Supplier Filing Default & Compliance Tracking",
+    "Frictionless JSON, Excel & CSV Diagnostics",
+  ],
+  techStack: ["Next.js", "TypeScript", "Python", "FastAPI", "Tailwind CSS"],
+};
 
 /**
  * 🐙 Open Source Activity & GitHub Calendar

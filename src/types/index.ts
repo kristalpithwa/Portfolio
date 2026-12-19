@@ -176,5 +176,20 @@ export interface ClientFeedbackSection {
   feedbacks: TestimonialItem[];
 }
 
+export interface CurrentlyWorkingOnSection {
+  sectionTag: string;
+  subtitleTag: string;
+  title: string;
+  highlight: string;
+  projectName: string;
+  tagline: string;
+  description: string;
+  url: string;
+  status: string;
+  image?: string;
+  highlights: string[];
+  techStack: string[];
+}
+
 
 
