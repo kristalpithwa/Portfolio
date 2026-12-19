@@ -4,6 +4,7 @@ import Hero from "@/components/sections/Hero";
 import AboutMe from "@/components/sections/AboutMe";
 import TechStack from "@/components/sections/TechStack";
 import FeaturedWork from "@/components/sections/FeaturedWork";
+import CurrentlyWorkingOn from "@/components/sections/CurrentlyWorkingOn";
 import OpenSource from "@/components/sections/OpenSource";
 import AvailableOn from "@/components/sections/AvailableOn";
 import ClientFeedback from "@/components/sections/ClientFeedback";
@@ -21,6 +22,9 @@ export default function HomePage() {
         </div>
         <div id="tech" className="scroll-mt-20">
           <TechStack />
+        </div>
+        <div id="currently-working" className="scroll-mt-20">
+          <CurrentlyWorkingOn />
         </div>
         <div id="work" className="scroll-mt-20">
           <FeaturedWork />
