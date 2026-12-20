@@ -70,7 +70,7 @@ export const personalInfo = {
   jobTitle: "Senior Mobile Developer",
   statusBadge: "Available for new mobile projects & contract",
   avatar:
-    "https://lh3.googleusercontent.com/d/1ZTxWFS8pLTLI_k1n2bn_MU_1MQPFfMfY",
+    "https://lh3.googleusercontent.com/d/1rwTAz5vfyXmjOrLUTA3Zbkqozdpv8PSB",
   email: "crystalpithwa@gmail.com",
   location: "Remote",
   resumeUrl:
@@ -777,18 +777,12 @@ export const PROJECTS: Project[] = [
   {
     id: 5,
     title: "Finix - Smart Financial Assistant",
-    tags: [
-      "React-Native",
-      "Expo",
-      "TypeScript",
-      "Firebase",
-      "iOS",
-      "Android",
-    ],
+    tags: ["React-Native", "Expo", "TypeScript", "Firebase", "iOS", "Android"],
     link: "https://apps.apple.com/in/app/finix/id1543162143",
     storeLinks: {
       appStore: "https://apps.apple.com/in/app/finix/id1543162143",
-      playStore: "https://play.google.com/store/apps/details?id=com.finix.jyoti&hl=en_IN",
+      playStore:
+        "https://play.google.com/store/apps/details?id=com.finix.jyoti&hl=en_IN",
     },
     color: "border-cyan-500",
     images: [
