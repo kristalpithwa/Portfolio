@@ -67,10 +67,10 @@ body,
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-card:hover {
@@ -208,7 +208,7 @@ body,
   padding: 6px 20px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(226, 232, 240, 0.78);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -281,4 +281,25 @@ body,
 /* Smooth scroll for anchor navigation */
 html {
   scroll-behavior: smooth;
+}
+
+button,
+[role="button"],
+a[href] {
+  cursor: pointer;
+}
+
+/* Respect user motion preferences (WCAG / UI-UX Pro Max) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

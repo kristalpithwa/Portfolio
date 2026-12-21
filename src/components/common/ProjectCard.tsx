@@ -10,8 +10,9 @@ import {
   FiPackage,
   FiExternalLink,
   FiCode,
+  FiGlobe,
 } from "react-icons/fi";
-import { SiApple, SiAndroid, SiReact } from "react-icons/si";
+import { SiApple, SiAndroid, SiReact, SiNextdotjs, SiFastapi } from "react-icons/si";
 import { IconType } from "react-icons";
 import { Project } from "@/types";
 
@@ -26,6 +27,9 @@ export const platformMap: Record<string, PlatformInfo> = {
   Android: { icon: SiAndroid, color: "text-emerald-400", bg: "bg-emerald-950/60" },
   "React-Native": { icon: SiReact, color: "text-cyan-400", bg: "bg-cyan-950/60" },
   "NPM Package": { icon: FiPackage, color: "text-rose-400", bg: "bg-rose-950/60" },
+  "Web SaaS": { icon: FiGlobe, color: "text-cyan-400", bg: "bg-cyan-950/60" },
+  "Next.js": { icon: SiNextdotjs, color: "text-white", bg: "bg-slate-800/80" },
+  FastAPI: { icon: SiFastapi, color: "text-teal-400", bg: "bg-teal-950/60" },
 };
 
 const storeIconMap: Record<string, { icon: IconType; color: string; label: string }> = {
@@ -40,6 +44,7 @@ export interface ProjectCardProps {
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const hasImages = project.images && project.images.length > 0;
   const isNpm = project.tags.includes("NPM Package");
+  const isWebSaas = project.tags.includes("Web SaaS");
 
   return (
     <motion.div
@@ -52,7 +57,33 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
     >
       <div>
         {/* Visual Preview Section */}
-        {hasImages ? (
+        {hasImages && isWebSaas ? (
+          <div className="relative w-full h-56 sm:h-64 rounded-2xl bg-gradient-to-br from-slate-900 via-[#0d1428] to-slate-900 border border-white/[0.06] mb-6 overflow-hidden p-3 flex flex-col">
+            <div className="flex items-center gap-1.5 pb-2 px-1">
+              <span className="w-2 h-2 rounded-full bg-rose-500/80" />
+              <span className="w-2 h-2 rounded-full bg-amber-500/80" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
+              <span className="ml-2 text-[10px] font-mono text-slate-400 truncate">
+                {project.link.replace(/^https?:\/\//, "")}
+              </span>
+            </div>
+            <div className="relative flex-1 w-full rounded-xl overflow-hidden border border-white/10">
+              <Image
+                src={project.images[0]}
+                alt={`${project.title} preview`}
+                fill
+                sizes="(max-width: 768px) 100vw, 500px"
+                className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="absolute bottom-3 left-3 bg-[#060b18]/85 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-1.5 z-30">
+              <FiGlobe size={12} className="text-cyan-400" />
+              <span className="text-[11px] font-semibold text-slate-200">
+                Full-Stack AI SaaS
+              </span>
+            </div>
+          </div>
+        ) : hasImages ? (
           <div className="relative w-full h-56 sm:h-64 rounded-2xl bg-gradient-to-br from-slate-900 via-[#0d1428] to-slate-900 border border-white/[0.06] mb-6 overflow-hidden flex items-center justify-center p-4">
             {/* Ambient backlight */}
             <div className="absolute inset-0 bg-radial from-cyan-500/10 via-transparent to-transparent opacity-60 pointer-events-none" />

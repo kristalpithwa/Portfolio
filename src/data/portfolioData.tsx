@@ -65,12 +65,12 @@ export const personalInfo = {
   firstName: "Kristal",
   lastName: "Pithwa",
   initials: "KP",
-  role: "Expert Mobile Developer & React Native Specialist",
-  shortRole: "Senior Mobile Engineer",
-  jobTitle: "Senior Mobile Developer",
-  statusBadge: "Available for new mobile projects & contract",
+  role: "Senior Mobile & Full-Stack AI Engineer",
+  shortRole: "Mobile & Full-Stack AI Engineer",
+  jobTitle: "Senior Mobile & Full-Stack Engineer",
+  statusBadge: "Available for mobile, full-stack SaaS & AI projects",
   avatar:
-    "https://lh3.googleusercontent.com/d/1ZTxWFS8pLTLI_k1n2bn_MU_1MQPFfMfY",
+    "https://lh3.googleusercontent.com/d/1rwTAz5vfyXmjOrLUTA3Zbkqozdpv8PSB",
   email: "crystalpithwa@gmail.com",
   location: "Remote",
   resumeUrl:
@@ -81,9 +81,9 @@ export const personalInfo = {
   hero: {
     headlinePrefix: "Kristal",
     headlineSuffix: "Pithwa.",
-    subheadline: "Expert Mobile Developer & React Native Specialist",
-    bio: "I architect and ship high-performance mobile applications for iOS & Android. With 5+ years of production experience, I specialize in 60fps animations, cross-platform architecture, and publishing to the App Store & Google Play.",
-    primaryCtaText: "Explore Featured Apps",
+    subheadline: "Senior Mobile & Full-Stack AI Engineer",
+    bio: "I architect and ship high-performance mobile apps (iOS & Android) and full-stack AI SaaS platforms. With 5+ years of production experience, I bridge React Native 60fps mobile experiences with Next.js, FastAPI, Supabase, and LLM-powered backends.",
+    primaryCtaText: "Explore Featured Work",
     primaryCtaLink: "#work",
     secondaryCtaText: "Copy Email",
     contactCtaText: "Get In Touch →",
@@ -109,8 +109,8 @@ export const personalInfo = {
   about: {
     sectionTag: "About Kristal",
     philosophyTag: "Engineering Philosophy",
-    title: "Crafting fluid, high-performance mobile experiences.",
-    bio: "With over 5+ years of specialized mobile development, I bridge the gap between design vision and technical execution. I build production-grade applications using React Native, TypeScript, and native bridges, focusing on silky 60fps animations, intuitive UX, and clean architecture.",
+    title: "Crafting fluid mobile apps & intelligent SaaS systems.",
+    bio: "With 5+ years of production engineering experience, I bridge the gap between design vision and scalable execution. From 60fps React Native mobile apps to multi-tenant Next.js, FastAPI, and Gemini AI platforms like GST Analyzer, I build software that is fast, reliable, and built to ship.",
   },
 };
 
@@ -149,7 +149,7 @@ export const keyHighlights: KeyHighlight[] = [
     color: "text-emerald-400",
   },
   {
-    label: "TypeScript & Scalable Architecture",
+    label: "Full-Stack SaaS & AI Systems (Next.js / FastAPI)",
     icon: FiCode,
     color: "text-blue-400",
   },
@@ -255,10 +255,10 @@ export const contactOptions: ContactOption[] = [
 export const contactSection = {
   sectionTag: "Let's Connect",
   subtitleTag: "Start a Conversation",
-  heading: "Have a Mobile App Idea?",
+  heading: "Have a Mobile or SaaS Idea?",
   highlight: "Let's Build It.",
   description:
-    "Whether you need a brand-new React Native app from scratch, performance optimization for an existing codebase, or an experienced developer for your team — I'm here to help.",
+    "Whether you need a React Native mobile app from scratch, a full-stack Next.js + FastAPI AI platform, or an experienced engineer for your product team — I'm here to help.",
   email: "crystalpithwa@gmail.com",
   statusText: "Current Status: Open to Opportunities • Replies within 24 Hours",
 };
@@ -303,10 +303,10 @@ export const techStackSection = {
       ],
     },
     {
-      title: "Frontend & Backend Ecosystem",
+      title: "Full-Stack Web, AI & Backend",
       icon: FiLayout,
       description:
-        "Building full-stack web architectures with high-performance React/Next.js interfaces and robust Python/FastAPI services.",
+        "Architecting multi-tenant SaaS platforms with Next.js, React, Python/FastAPI, Supabase, and Gemini AI pipelines.",
       accent: "from-purple-500/20 via-indigo-500/10 to-transparent",
       border: "border-purple-500/30",
       skills: [
@@ -380,6 +380,10 @@ export const fallingBubbleTech: string[] = [
   "JavaScript",
   "Tailwind",
   "Redux",
+  "Supabase",
+  "Gemini AI",
+  "TanStack Query",
+  "Pandas",
   "iOS",
   "Android",
   "Firebase",
@@ -410,12 +414,21 @@ export const currentlyWorkingOnSection: CurrentlyWorkingOnSection = {
   status: "In Active Development",
   image: "/images/gstanalyzer-preview.png",
   highlights: [
-    "Automated GSTR-2B vs. Purchase Register Matching",
-    "Input Tax Credit (ITC) Risk Quantification & Scoring",
-    "Supplier Filing Default & Compliance Tracking",
-    "Frictionless JSON, Excel & CSV Diagnostics",
+    "Dual-Portal SaaS: Business Self-Serve & Multi-Client CA Workspace",
+    "Automated GSTR-2B vs. Purchase Register Reconciliation Engine",
+    "Google Gemini AI Risk Explanations & ITC Exposure Scoring",
+    "Async Background Processing for Excel, PDF & JSON Filings",
   ],
-  techStack: ["Next.js", "TypeScript", "Python", "FastAPI", "Tailwind CSS"],
+  techStack: [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "Supabase",
+    "Gemini AI",
+    "TanStack Query",
+  ],
 };
 
 /**
@@ -619,6 +632,61 @@ export const clientFeedbackSection: ClientFeedbackSection = {
  */
 export const PROJECTS: Project[] = [
   {
+    id: 9,
+    title: "GST Analyzer — AI GST Risk & Reconciliation SaaS",
+    tags: [
+      "Web SaaS",
+      "Full-Stack",
+      "Next.js",
+      "FastAPI",
+      "Supabase",
+      "Gemini AI",
+    ],
+    link: "https://www.gstanalyzer.com",
+    color: "border-cyan-500",
+    images: ["/images/gstanalyzer-preview.png"],
+    shortDescription:
+      "Multi-tenant FinTech & AI compliance SaaS with dedicated Business and Chartered Accountant (CA) portals, automated GSTR-2B reconciliation, ITC risk scoring, and Gemini AI explanations.",
+    fullDescription: (
+      <>
+        <p>
+          <strong>GST Analyzer</strong> is a full-stack GST risk monitoring and
+          GSTR-2B reconciliation platform built for both businesses and
+          Chartered Accountant (CA) practices. It automates the tedious manual
+          cross-checking of purchase registers against government GSTR-2B
+          filings to surface Input Tax Credit (ITC) exposure before audits.
+        </p>
+        <h3 className="text-xl text-white font-medium mt-4 mb-2">
+          Architecture &amp; Core Capabilities
+        </h3>
+        <ul className="list-disc pl-5 space-y-2">
+          <li>
+            <strong>Dual-Persona Multi-Tenant Portals:</strong> Separate
+            role-aware workflows for <em>Business</em> users (upload, scan,
+            risks, reports) and <em>CA Firms</em> (multi-client management,
+            compliance calendar, team roles, client-access controls, and review
+            workflows).
+          </li>
+          <li>
+            <strong>Automated Reconciliation Engine:</strong> Python + Pandas
+            pipeline that normalizes Excel, PDF, and JSON filings to match
+            invoices, detect missing supplier filings, and score ITC risk.
+          </li>
+          <li>
+            <strong>Gemini AI Risk Explanations:</strong> Integrates Google
+            Gemini (<code>gemini-2.5-flash-lite</code>) via FastAPI to translate
+            complex tax discrepancies into actionable compliance summaries.
+          </li>
+          <li>
+            <strong>Async Background Jobs &amp; Supabase:</strong> Non-blocking
+            document processing, PostgreSQL persistence, Supabase Auth/Storage,
+            and TanStack React Query for responsive client state.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     id: 1,
     title: "React Native LinkedIn Login (Library)",
     tags: ["React-Native", "TypeScript", "NPM Package", "Auth"],
@@ -777,18 +845,12 @@ export const PROJECTS: Project[] = [
   {
     id: 5,
     title: "Finix - Smart Financial Assistant",
-    tags: [
-      "React-Native",
-      "Expo",
-      "TypeScript",
-      "Firebase",
-      "iOS",
-      "Android",
-    ],
+    tags: ["React-Native", "Expo", "TypeScript", "Firebase", "iOS", "Android"],
     link: "https://apps.apple.com/in/app/finix/id1543162143",
     storeLinks: {
       appStore: "https://apps.apple.com/in/app/finix/id1543162143",
-      playStore: "https://play.google.com/store/apps/details?id=com.finix.jyoti&hl=en_IN",
+      playStore:
+        "https://play.google.com/store/apps/details?id=com.finix.jyoti&hl=en_IN",
     },
     color: "border-cyan-500",
     images: [
@@ -986,24 +1048,24 @@ export const PROJECTS: Project[] = [
  */
 export const seoConfig = {
   title:
-    "Kristal Pithwa | Expert Mobile Developer | React Native | iOS | Android",
-  titleTemplate: "%s | Mobile Developer | Kristal Pithwa",
+    "Kristal Pithwa | Senior Mobile & Full-Stack AI Engineer | React Native & Next.js",
+  titleTemplate: "%s | Mobile & Full-Stack AI Engineer | Kristal Pithwa",
   description:
-    "Kristal Pithwa is an expert mobile developer with 5+ years experience building React Native, iOS, and Android applications. Specialized in cross-platform development, animations, and pixel-perfect UI. View 20+ production apps and NPM packages.",
+    "Kristal Pithwa is a Senior Mobile & Full-Stack AI Engineer with 5+ years of experience shipping 20+ React Native iOS/Android apps and full-stack AI SaaS platforms using Next.js, FastAPI, Supabase, and Gemini AI.",
   keywords: [
     "React Native developer",
+    "Full-Stack AI engineer",
+    "Next.js FastAPI developer",
     "iOS developer",
     "Android developer",
     "mobile developer",
     "cross-platform development",
     "React Native expert",
-    "mobile development",
+    "SaaS architect",
     "app developer for hire",
     "freelance mobile developer",
-    "native iOS development",
-    "Android development expert",
-    "mobile app portfolio",
-    "TypeScript mobile development",
+    "TypeScript developer",
+    "Supabase developer",
     "app performance optimization",
     "UI/UX developer",
   ],
@@ -1012,20 +1074,20 @@ export const seoConfig = {
     {
       question: "What technologies does Kristal Pithwa specialize in?",
       answer:
-        "Kristal specializes in React Native, iOS, and Android development with expertise in building cross-platform mobile applications with native performance and pixel-perfect UI.",
+        "Kristal specializes in React Native, Expo, iOS, and Android for mobile, alongside Next.js, TypeScript, Python, FastAPI, Supabase, and Gemini AI for full-stack SaaS platforms.",
     },
     {
       question: "How many years of experience does Kristal have?",
       answer:
-        "Kristal has 5+ years of professional experience building production mobile applications for iOS and Android platforms.",
+        "Kristal has 5+ years of professional experience building production mobile applications and full-stack web platforms.",
     },
     {
       question: "What is Kristal's experience level?",
       answer:
-        "Kristal has delivered 20+ apps ranging from startups to enterprise applications with a focus on performance, UI/UX, and smooth animations.",
+        "Kristal has delivered 20+ production apps and SaaS systems ranging from startups to enterprise platforms, with a focus on performance, clean architecture, and AI integration.",
     },
     {
-      question: "How can I hire Kristal for mobile app development?",
+      question: "How can I hire Kristal for mobile or SaaS development?",
       answer:
         "You can reach out via the contact form on the portfolio website or email crystalpithwa@gmail.com.",
     },
