@@ -13,6 +13,7 @@ interface FilterTab {
 
 const filterTabs: FilterTab[] = [
   { id: "all", label: "All Projects" },
+  { id: "saas", label: "Web & AI SaaS" },
   { id: "apps", label: "Mobile Apps" },
   { id: "packages", label: "NPM Packages" },
 ];
@@ -22,8 +23,13 @@ const FeaturedWork: React.FC = () => {
 
   const filteredProjects = PROJECTS.filter((project) => {
     if (activeFilter === "all") return true;
+    if (activeFilter === "saas") return project.tags.includes("Web SaaS");
     if (activeFilter === "apps")
-      return project.images && project.images.length > 0;
+      return (
+        project.images &&
+        project.images.length > 0 &&
+        !project.tags.includes("Web SaaS")
+      );
     if (activeFilter === "packages")
       return project.tags.includes("NPM Package");
     if (activeFilter === "ios")
@@ -44,11 +50,12 @@ const FeaturedWork: React.FC = () => {
             Selected Works
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-            Production Apps & Libraries
+            Production Apps, SaaS & Libraries
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            A showcase of live mobile applications deployed to the App Store &
-            Google Play, alongside open-source React Native NPM packages.
+            A showcase of full-stack AI SaaS platforms, live mobile applications
+            deployed to the App Store &amp; Google Play, and open-source React
+            Native NPM packages.
           </p>
         </div>
 
