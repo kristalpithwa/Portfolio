@@ -98,6 +98,36 @@ const TechStack: React.FC = () => {
             );
           })}
         </div>
+
+        {/* Supporting Tools Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.15 }}
+          className="mt-6 glass-card rounded-2xl px-6 py-4 border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <span className="text-xs font-mono uppercase tracking-wider text-cyan-400 shrink-0">
+            Also Working With
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              "React",
+              "Tailwind CSS",
+              "Expo",
+              "TanStack Query",
+              "Firebase",
+              "CI/CD",
+            ].map((tool) => (
+              <span
+                key={tool}
+                className="px-3 py-1 rounded-full text-xs font-medium bg-[#0F172A]/80 border border-white/[0.08] text-slate-200"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </>
   );

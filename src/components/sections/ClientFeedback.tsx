@@ -81,7 +81,7 @@ const ClientFeedback: React.FC = () => {
             {/* Top Rated Badge */}
             <div className="flex items-center gap-1 text-xs text-cyan-300 font-medium">
               <FiAward size={13} />
-              <span>Top Rated Mobile Specialist</span>
+              <span>Top Rated Full-Stack &amp; Mobile Engineer</span>
             </div>
           </motion.div>
         </div>

@@ -21,6 +21,12 @@ const filterTabs: FilterTab[] = [
 const FeaturedWork: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>("all");
 
+  const getProjectPriority = (tags: string[]) => {
+    if (tags.includes("Web SaaS")) return 0;
+    if (tags.includes("NPM Package")) return 2;
+    return 1;
+  };
+
   const filteredProjects = PROJECTS.filter((project) => {
     if (activeFilter === "all") return true;
     if (activeFilter === "saas") return project.tags.includes("Web SaaS");
@@ -35,7 +41,7 @@ const FeaturedWork: React.FC = () => {
     if (activeFilter === "ios")
       return project.tags.includes("iOS") || project.tags.includes("Android");
     return true;
-  });
+  }).sort((a, b) => getProjectPriority(a.tags) - getProjectPriority(b.tags));
 
   return (
     <>
