@@ -78,7 +78,7 @@ const Navbar: React.FC = () => {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "backdrop-blur-2xl bg-[#060b18]/85 border-b border-white/[0.08] shadow-lg shadow-black/40"
+          ? "backdrop-blur-2xl bg-[#0F172A]/88 border-b border-white/[0.08] shadow-lg shadow-black/30"
           : "bg-transparent border-b border-transparent"
       }`}
       aria-label="Main navigation"
@@ -106,17 +106,14 @@ const Navbar: React.FC = () => {
                 key={label}
                 href={href}
                 onClick={(e) => handleNavClick(e, id, href)}
-                className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200 focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   isActive
-                    ? "text-cyan-300 bg-cyan-500/15 border border-cyan-500/25 shadow-sm shadow-cyan-500/10"
+                    ? "text-cyan-300 bg-cyan-500/15 border border-cyan-500/30"
                     : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
                 }`}
                 aria-label={`Navigate to ${label} section`}
               >
                 {label}
-                {isActive && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-cyan-400 rounded-full blur-[1px]" />
-                )}
               </a>
             );
           })}
@@ -128,8 +125,8 @@ const Navbar: React.FC = () => {
             href={googleDriveLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-full shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/35 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-cyan-400"
-            aria-label="Download Kristal Pithwa's React Native resume"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-full shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/35 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-cyan-400"
+            aria-label="Download Kristal Pithwa's full-stack and mobile engineering resume"
           >
             <FiFileText size={14} />
             <span>Resume</span>

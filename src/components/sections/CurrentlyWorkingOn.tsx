@@ -39,7 +39,8 @@ const CurrentlyWorkingOn: React.FC = () => {
             {subtitleTag}
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-            {title}{" "}
+            {title}
+            <br />
             <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
               {highlight}
             </span>
@@ -61,12 +62,9 @@ const CurrentlyWorkingOn: React.FC = () => {
             {/* Left Content */}
             <div className="lg:col-span-6 space-y-5">
               {/* Live status pill */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-emerald-500/25 shadow-inner">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-                </span>
-                <span className="text-xs font-semibold text-emerald-300 tracking-wide">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F172A]/90 border border-cyan-500/25">
+                <span className="h-2 w-2 rounded-full bg-cyan-400" />
+                <span className="text-xs font-semibold text-cyan-300 tracking-wide">
                   {status}
                 </span>
               </div>

@@ -12,6 +12,8 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiArrowUpRight,
+  FiGlobe,
+  FiLayers,
 } from "react-icons/fi";
 import { SiApple, SiAndroid } from "react-icons/si";
 import { IconType } from "react-icons";
@@ -80,6 +82,7 @@ const platformIcons: Record<string, IconType> = {
   iOS: SiApple,
   Android: SiAndroid,
   "React-Native": FiSmartphone,
+  "Web SaaS": FiGlobe,
 };
 
 /* ─── Phone Mockup ─── */
@@ -345,8 +348,79 @@ const ProjectDetailsContent: React.FC<ProjectDetailsContentProps> = ({
         </div>
       </div>
 
-      {/* ─── Phone Gallery ─── */}
-      {hasImages && (
+      {/* ─── Project Preview Gallery ─── */}
+      {hasImages && project.tags.includes("Web SaaS") ? (
+        <div className="max-w-5xl mx-auto px-6 py-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl overflow-hidden border border-white/[0.12] bg-slate-900/90 shadow-2xl"
+          >
+            {/* Browser chrome */}
+            <div className="flex items-center justify-between px-4 py-3 bg-[#0F172A] border-b border-white/[0.08]">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+              </div>
+              <span className="text-xs font-mono text-slate-400 truncate max-w-[220px] sm:max-w-none">
+                {project.link.replace(/^https?:\/\//, "")}
+              </span>
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-400 hover:text-cyan-400 transition-colors"
+                aria-label={`Open ${project.title}`}
+              >
+                <FiArrowUpRight size={15} />
+              </a>
+            </div>
+            <div className="relative w-full aspect-[16/9] bg-slate-950">
+              <Image
+                src={project.images[activeImage] ?? project.images[0]}
+                alt={`${project.title} preview`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="object-cover object-top"
+              />
+            </div>
+          </motion.div>
+
+          {/* Compact System Architecture Flow */}
+          <div className="mt-6 glass-card rounded-2xl p-5 border border-cyan-500/20">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-400 mb-3">
+              <FiLayers size={14} />
+              <span>System Architecture Flow</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center">
+              {[
+                { step: "01", title: "Next.js Dual Portal", sub: "Business & CA Workspaces" },
+                { step: "02", title: "FastAPI + Pandas", sub: "Async Filing & Recon Engine" },
+                { step: "03", title: "Supabase Postgres", sub: "Auth, Storage & RLS Isolation" },
+                { step: "04", title: "Google Gemini AI", sub: "ITC Risk Explanations" },
+              ].map((node) => (
+                <div
+                  key={node.step}
+                  className="rounded-xl bg-[#0F172A]/80 border border-white/[0.08] p-3"
+                >
+                  <div className="text-[10px] font-mono text-cyan-400 mb-1">
+                    {node.step}
+                  </div>
+                  <div className="text-xs font-semibold text-white">
+                    {node.title}
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">
+                    {node.sub}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : hasImages ? (
         <div className="relative py-12 overflow-hidden">
           {/* Gallery navigation */}
           {project.images.length > 2 && (
@@ -404,7 +478,7 @@ const ProjectDetailsContent: React.FC<ProjectDetailsContentProps> = ({
             ))}
           </div>
         </div>
-      )}
+      ) : null}
 
       {/* ─── Content Grid ─── */}
       <div className="max-w-6xl mx-auto px-6 pb-20 pt-4">

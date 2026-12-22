@@ -25,10 +25,8 @@ const AboutMe: React.FC = () => {
           {/* Profile Card & Avatar (4 cols) */}
           <div className="lg:col-span-4 flex flex-col items-center text-center">
             <div className="relative group mb-6">
-              {/* Animated glowing border */}
-              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 opacity-60 blur-lg group-hover:opacity-90 transition duration-500 animate-pulse-glow" />
-
-              <div className="relative rounded-2xl overflow-hidden bg-slate-900 border-2 border-white/20 p-1.5 shadow-2xl">
+              {/* Subtle border frame */}
+              <div className="relative rounded-2xl overflow-hidden bg-slate-900 border border-white/15 p-1.5 shadow-2xl">
                 <Image
                   alt={`${personalInfo.name} - ${personalInfo.shortRole}`}
                   src={personalInfo.avatar}
@@ -40,8 +38,8 @@ const AboutMe: React.FC = () => {
               </div>
 
               {/* Status pill */}
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#060b18]/90 backdrop-blur-md border border-cyan-500/30 px-3.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#0F172A]/95 backdrop-blur-md border border-cyan-500/30 px-3.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+                <span className="w-2 h-2 rounded-full bg-cyan-400" />
                 <span className="text-[11px] font-semibold text-slate-200">
                   {personalInfo.shortRole}
                 </span>

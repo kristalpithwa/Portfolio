@@ -60,10 +60,7 @@ const AvailableOn: React.FC = () => {
             className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-full bg-slate-900/80 border border-white/[0.08] shadow-inner backdrop-blur-md"
           >
             <div className="flex items-center gap-2">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
+              <span className="inline-flex rounded-full h-2 w-2 bg-cyan-400" />
               <span className="text-xs font-semibold text-slate-200">
                 {liveStatusText}
               </span>

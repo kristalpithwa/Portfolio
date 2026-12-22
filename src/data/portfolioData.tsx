@@ -29,9 +29,12 @@ import {
   SiFastapi,
   SiNextdotjs,
   SiTypescript,
-  SiJavascript,
   SiTailwindcss,
-  SiRedux,
+  SiSupabase,
+  SiDocker,
+  SiPostgresql,
+  SiPandas,
+  SiGooglegemini,
   SiUpwork,
   SiAndela,
   SiArc,
@@ -118,10 +121,10 @@ export const personalInfo = {
  * 📊 Statistics / Key Metrics
  */
 export const stats: StatItem[] = [
-  { value: "5+", label: "Years Experience", desc: "Mobile Development" },
-  { value: "20+", label: "Apps Shipped", desc: "iOS & Android" },
-  { value: "100%", label: "App Store Ready", desc: "Clean Submissions" },
-  { value: "60fps", label: "Performance", desc: "Smooth UX & UI" },
+  { value: "5+", label: "Years Experience", desc: "Full-Stack & Mobile" },
+  { value: "20+", label: "Products Shipped", desc: "Web SaaS & Mobile" },
+  { value: "End-to-End", label: "Architecture", desc: "UI, API, DB & AI" },
+  { value: "60fps", label: "Performance", desc: "Fast & Reliable UX" },
 ];
 
 /**
@@ -268,101 +271,51 @@ export const contactSection = {
  */
 export const techStackSection = {
   sectionTag: "Technical Arsenal",
-  subtitleTag: "Skills & Capabilities",
-  title: "Technologies I Master",
+  subtitleTag: "Architecture Layers",
+  title: "Stack Across Every Layer",
   description:
-    "Specialized in high-performance mobile architectures, native bridging, and modern full-stack web standards.",
+    "From responsive web and 60fps mobile interfaces to scalable APIs, relational databases, and AI pipelines.",
   categories: [
     {
-      title: "Core Mobile Development",
-      icon: FiSmartphone,
-      description:
-        "Engineering production-grade iOS & Android applications with React Native, Expo, and fluid 60fps native interactions.",
-      accent: "from-cyan-500/20 via-blue-500/10 to-transparent",
-      border: "border-cyan-500/30",
-      skills: [
-        {
-          name: "React Native",
-          level: "Expert",
-          icon: SiReact,
-          color: "#61DAFB",
-        },
-        { name: "Expo", level: "Expert", icon: SiExpo, color: "#FFFFFF" },
-        {
-          name: "iOS / Xcode",
-          level: "Advanced",
-          icon: SiXcode,
-          color: "#1575F9",
-        },
-        {
-          name: "Android",
-          level: "Advanced",
-          icon: SiAndroid,
-          color: "#3DDC84",
-        },
-      ],
-    },
-    {
-      title: "Full-Stack Web, AI & Backend",
+      title: "Frontend & Mobile",
       icon: FiLayout,
       description:
-        "Architecting multi-tenant SaaS platforms with Next.js, React, Python/FastAPI, Supabase, and Gemini AI pipelines.",
-      accent: "from-purple-500/20 via-indigo-500/10 to-transparent",
-      border: "border-purple-500/30",
+        "Shipping fast Next.js web platforms and production iOS/Android apps with React Native and native tooling.",
+      accent: "from-slate-800/40 via-slate-900/20 to-transparent",
+      border: "border-white/[0.1]",
       skills: [
-        { name: "React", level: "Expert", icon: SiReact, color: "#61DAFB" },
-        {
-          name: "Python",
-          level: "Expert",
-          icon: SiPython,
-          color: "#3776AB",
-        },
-        {
-          name: "FastAPI",
-          level: "Expert",
-          icon: SiFastapi,
-          color: "#009688",
-        },
-        {
-          name: "Next.js",
-          level: "Advanced",
-          icon: SiNextdotjs,
-          color: "#FFFFFF",
-        },
+        { name: "Next.js", level: "Advanced", icon: SiNextdotjs, color: "#FFFFFF" },
+        { name: "React Native", level: "Expert", icon: SiReact, color: "#61DAFB" },
+        { name: "iOS / Xcode", level: "Advanced", icon: SiXcode, color: "#1575F9" },
+        { name: "Android", level: "Advanced", icon: SiAndroid, color: "#3DDC84" },
       ],
     },
     {
-      title: "Languages, State & Design Systems",
+      title: "Backend, APIs & Data",
       icon: FiServer,
       description:
-        "Type-safe software design with TypeScript/JavaScript, centralized state with Redux, and modern styling via Tailwind CSS.",
-      accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
-      border: "border-emerald-500/30",
+        "Designing type-safe APIs, multi-tenant auth, and scalable backend services with Python, FastAPI, and Supabase.",
+      accent: "from-slate-800/40 via-slate-900/20 to-transparent",
+      border: "border-white/[0.1]",
       skills: [
-        {
-          name: "TypeScript",
-          level: "Expert",
-          icon: SiTypescript,
-          color: "#3178C6",
-        },
-        {
-          name: "JavaScript",
-          level: "Expert",
-          icon: SiJavascript,
-          color: "#F7DF1E",
-        },
-        {
-          name: "Tailwind CSS",
-          level: "Advanced",
-          icon: SiTailwindcss,
-          color: "#06B6D4",
-        },
-        {
-          name: "Redux Toolkit",
-          level: "Expert",
-          icon: SiRedux,
-          color: "#764ABC",
-        },
+        { name: "Python", level: "Expert", icon: SiPython, color: "#3776AB" },
+        { name: "TypeScript", level: "Expert", icon: SiTypescript, color: "#3178C6" },
+        { name: "FastAPI", level: "Expert", icon: SiFastapi, color: "#009688" },
+        { name: "Supabase", level: "Advanced", icon: SiSupabase, color: "#3ECF8E" },
+      ],
+    },
+    {
+      title: "AI, Database & Infra",
+      icon: FiCpu,
+      description:
+        "Integrating LLM workflows, relational data modeling, document pipelines, and containerized deployments.",
+      accent: "from-slate-800/40 via-slate-900/20 to-transparent",
+      border: "border-white/[0.1]",
+      skills: [
+        { name: "Gemini AI", level: "Advanced", icon: SiGooglegemini, color: "#8E75B2" },
+        { name: "PostgreSQL", level: "Advanced", icon: SiPostgresql, color: "#4169E1" },
+        { name: "Pandas", level: "Advanced", icon: SiPandas, color: "#E70488" },
+        { name: "Docker", level: "Advanced", icon: SiDocker, color: "#2496ED" },
       ],
     },
   ] as TechCategory[],
@@ -377,9 +330,7 @@ export const fallingBubbleTech: string[] = [
   "Next.js",
   "TypeScript",
   "React",
-  "JavaScript",
   "Tailwind",
-  "Redux",
   "Supabase",
   "Gemini AI",
   "TanStack Query",
@@ -405,7 +356,7 @@ export const currentlyWorkingOnSection: CurrentlyWorkingOnSection = {
   sectionTag: "Currently Building",
   subtitleTag: "Active Project",
   title: "Currently Working On",
-  highlight: "GST Analyzer",
+  highlight: "AI-Powered GST Analyzer",
   projectName: "GST Analyzer",
   tagline: "AI-Powered GST Risk Monitoring & GSTR-2B Reconciliation",
   description:
@@ -439,7 +390,7 @@ export const openSourceSection = {
   subtitleTag: "Continuous Shipping",
   title: "GitHub Contribution Activity",
   description:
-    "Consistent code commits, open-source packages, and real-world mobile app maintenance.",
+    "Consistent code commits, open-source packages, and real-world full-stack SaaS & mobile maintenance.",
   githubUsername: "kristalpithwa",
   githubProfileUrl: "https://github.com/kristalpithwa",
 };
@@ -454,16 +405,16 @@ export const availablePlatformsSection: AvailablePlatformsSection = {
   highlight: "Talent Platforms",
   description:
     "Looking for escrow-protected contracts, vetted freelance engagements, or direct enterprise hiring? You can hire and collaborate with me across the world's leading tech platforms.",
-  liveStatusText: "Available for Q3/Q4 contracts & full-time mobile roles",
+  liveStatusText: "Available for contracts & full-time full-stack / mobile roles",
   responseTime: "Replies within 24h",
   platforms: [
     {
       id: "upwork",
       name: "Upwork",
-      tagline: "Top Rated Freelancer & Mobile Specialist",
+      tagline: "Top Rated Full-Stack & Mobile Engineer",
       roleBadge: "Top Rated • 100% JSS",
       description:
-        "Hire me with full escrow payment protection. Ideal for fixed-price milestones, hourly direct contracts, and short or long-term mobile development sprints.",
+        "Hire me with full escrow payment protection. Ideal for fixed-price milestones, hourly direct contracts, and short or long-term full-stack SaaS or mobile development sprints.",
       profileUrl:
         "https://www.upwork.com/freelancers/~0132919be20304de8f?viewMode=1",
       ratingOrStatus: "100% Job Success",
@@ -496,7 +447,7 @@ export const availablePlatformsSection: AvailablePlatformsSection = {
         "Available through Andela's elite talent cloud for enterprise engineering teams, high-growth tech companies, and distributed remote product squads.",
       profileUrl: "https://www.andela.com",
       ratingOrStatus: "Top 2% Vetted",
-      ratingSubtitle: "Enterprise Mobile Specialist",
+      ratingSubtitle: "Enterprise Full-Stack & Mobile",
       accentColor: "#3359DF",
       glowColor: "from-blue-600/20 via-indigo-500/10 to-transparent",
       badgeBg: "bg-blue-500/10",

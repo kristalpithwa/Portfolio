@@ -53,7 +53,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.35, ease: "easeInOut" }}
-      className="group relative flex flex-col justify-between glass-card rounded-3xl p-6 sm:p-7 border border-white/[0.08] hover:border-cyan-500/40 hover:shadow-[0_15px_40px_-15px_rgba(56,189,248,0.2)] transition-all duration-300"
+      className="group relative flex flex-col justify-between glass-card rounded-3xl p-6 sm:p-7 border border-white/[0.1] hover:border-cyan-500/40 transition-colors duration-200"
     >
       <div>
         {/* Visual Preview Section */}
@@ -169,9 +169,23 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         </h3>
 
         {/* Short Description */}
-        <p className="text-slate-300 text-sm leading-relaxed mb-6 line-clamp-3">
+        <p className="text-slate-300 text-sm leading-relaxed mb-5 line-clamp-3">
           {project.shortDescription}
         </p>
+
+        {/* Compact Architecture Strip for Full-Stack SaaS */}
+        {isWebSaas && (
+          <div className="mb-5 px-3 py-2 rounded-xl bg-[#0F172A]/80 border border-white/[0.08] text-[11px] font-mono text-slate-300 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+            <span className="text-cyan-400">Stack:</span>
+            <span>Next.js</span>
+            <span className="text-slate-500">→</span>
+            <span>FastAPI</span>
+            <span className="text-slate-500">→</span>
+            <span>Supabase</span>
+            <span className="text-slate-500">→</span>
+            <span>Gemini AI</span>
+          </div>
+        )}
       </div>
 
       {/* Footer Area: Tags and Links */}

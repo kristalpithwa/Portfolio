@@ -17,24 +17,24 @@ export default function HomePage() {
       <Navbar />
       <div className="container max-w-6xl mx-auto px-6 pt-14">
         <Hero />
-        <div id="about" className="scroll-mt-20">
-          <AboutMe />
-        </div>
-        <div id="tech" className="scroll-mt-20">
-          <TechStack />
-        </div>
         <div id="currently-working" className="scroll-mt-20">
           <CurrentlyWorkingOn />
         </div>
         <div id="work" className="scroll-mt-20">
           <FeaturedWork />
         </div>
-        <OpenSource />
-        <div id="platforms" className="scroll-mt-20">
-          <AvailableOn />
+        <div id="tech" className="scroll-mt-20">
+          <TechStack />
         </div>
+        <div id="about" className="scroll-mt-20">
+          <AboutMe />
+        </div>
+        <OpenSource />
         <div id="feedback" className="scroll-mt-20">
           <ClientFeedback />
+        </div>
+        <div id="platforms" className="scroll-mt-20">
+          <AvailableOn />
         </div>
         <div id="contact" className="scroll-mt-20">
           <Contact />

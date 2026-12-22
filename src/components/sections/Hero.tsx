@@ -7,215 +7,265 @@ import {
   FiArrowRight,
   FiCheck,
   FiCopy,
-  FiPlay,
-  FiActivity,
-  FiAward,
+  FiLayers,
+  FiCpu,
+  FiSmartphone,
+  FiDatabase,
+  FiGlobe,
+  FiTerminal,
+  FiCheckCircle,
 } from "react-icons/fi";
-import { SiApple, SiAndroid, SiReact } from "react-icons/si";
-import { motion } from "framer-motion";
+import { SiNextdotjs, SiFastapi, SiReact, SiSupabase } from "react-icons/si";
+import { motion, AnimatePresence } from "framer-motion";
 import { personalInfo, socialLinks } from "@/data/portfolioData";
 import { useToast } from "@/components/ui/Toast";
 
-const PhoneMockup: React.FC = () => {
-  const { mockup } = personalInfo.hero;
+type PreviewTab = "saas" | "api" | "mobile";
+
+const previewTabs: { id: PreviewTab; label: string; icon: React.ElementType }[] = [
+  { id: "saas", label: "Web SaaS", icon: FiGlobe },
+  { id: "api", label: "API / AI", icon: FiCpu },
+  { id: "mobile", label: "Mobile", icon: FiSmartphone },
+];
+
+const SystemPreview: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<PreviewTab>("saas");
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="relative"
+      transition={{ delay: 0.35, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="relative w-full max-w-[440px]"
     >
-      <div style={{ perspective: "1200px" }}>
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          style={{
-            transform: "rotateY(-6deg) rotateX(3deg)",
-            transformStyle: "preserve-3d",
-          }}
-        >
-          {/* Phone Frame */}
-          <div className="w-[230px] h-[460px] bg-gradient-to-b from-[#1c2237] via-[#11172a] to-[#0d1222] rounded-[44px] p-[6px] shadow-[0_25px_70px_-15px_rgba(56,189,248,0.25),0_0_50px_rgba(139,92,246,0.12)] border border-white/[0.12] relative">
-            {/* Dynamic Island */}
-            <div className="absolute top-[12px] left-1/2 -translate-x-1/2 w-[80px] h-[20px] bg-black rounded-full z-30 flex items-center justify-between px-2.5 shadow-inner">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#101426] border border-blue-500/40" />
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400/80 animate-pulse" />
-            </div>
+      {/* Main Window Card */}
+      <div className="rounded-3xl bg-[#1E293B]/80 backdrop-blur-xl border border-white/[0.12] shadow-2xl shadow-black/40 overflow-hidden">
+        {/* Window Chrome + Tabs */}
+        <div className="flex items-center justify-between gap-3 px-4 py-3 bg-[#0F172A]/90 border-b border-white/[0.08]">
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+          </div>
 
-            {/* Screen Content */}
-            <div className="w-full h-full bg-[#0a0f1d] rounded-[38px] overflow-hidden relative flex flex-col justify-between pt-9 pb-3 px-3.5">
-              {/* Status Bar */}
-              <div className="flex justify-between items-center px-1 mb-2">
-                <span className="text-[9px] text-slate-400 font-mono font-medium">
-                  9:41
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <div className="flex gap-[1.5px] items-end">
-                    <div className="w-[2px] h-[3px] bg-slate-300 rounded-full" />
-                    <div className="w-[2px] h-[5px] bg-slate-300 rounded-full" />
-                    <div className="w-[2px] h-[7px] bg-slate-300 rounded-full" />
-                    <div className="w-[2px] h-[9px] bg-slate-300 rounded-full" />
-                  </div>
-                  <span className="text-[8px] text-cyan-400 font-mono font-bold">
-                    5G
-                  </span>
-                  <div className="w-4 h-[9px] border border-slate-400/60 rounded-[2px] p-[1px] flex items-center">
-                    <div className="h-full w-4/5 bg-emerald-400 rounded-[1px]" />
-                  </div>
-                </div>
-              </div>
+          <div
+            className="flex items-center gap-1 bg-slate-800/70 p-1 rounded-xl border border-white/[0.06]"
+            role="tablist"
+            aria-label="Engineering focus preview"
+          >
+            {previewTabs.map(({ id, label, icon: Icon }) => {
+              const isActive = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(id)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors duration-200 cursor-pointer ${
+                    isActive
+                      ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"
+                      : "text-slate-400 hover:text-slate-200 border border-transparent"
+                  }`}
+                >
+                  <Icon size={12} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-              {/* App Header */}
-              <div className="bg-white/[0.04] border border-white/[0.06] rounded-2xl p-2.5 mb-2.5 backdrop-blur-sm">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xs font-bold shadow-md shadow-cyan-500/20">
-                    {personalInfo.initials}
+        {/* Dynamic Panel Body */}
+        <div className="p-5 min-h-[296px] flex flex-col justify-between">
+          <AnimatePresence mode="wait">
+            {activeTab === "saas" && (
+              <motion.div
+                key="saas"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[11px] font-mono text-cyan-400 uppercase tracking-wider">
+                      Production Architecture
+                    </p>
+                    <h3 className="text-lg font-bold text-[#F8FAFC] mt-0.5">
+                      GST Analyzer SaaS
+                    </h3>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-bold text-white tracking-tight truncate">
-                      {mockup.ownerName}
-                    </div>
-                    <div className="text-[9px] text-cyan-400 flex items-center gap-1 font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
-                      {mockup.ownerRole}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Live Metric Pills */}
-                <div className="grid grid-cols-2 gap-1.5 mt-2">
-                  <div className="bg-black/40 rounded-lg p-1.5 border border-white/[0.04]">
-                    <div className="text-[8px] text-slate-400">{mockup.statLeft.label}</div>
-                    <div className="text-xs font-bold text-white">
-                      {mockup.statLeft.value}
-                    </div>
-                  </div>
-                  <div className="bg-black/40 rounded-lg p-1.5 border border-white/[0.04]">
-                    <div className="text-[8px] text-slate-400">{mockup.statRight.label}</div>
-                    <div className="text-xs font-bold text-emerald-400">
-                      {mockup.statRight.value}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Live Interactive Feature Card */}
-              <div className="bg-gradient-to-br from-blue-600/20 via-purple-600/20 to-cyan-500/10 border border-blue-500/30 rounded-2xl p-2.5 mb-2.5 relative overflow-hidden">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-1.5">
-                    <div className="p-1 rounded-md bg-blue-500/30 text-cyan-300">
-                      <SiReact size={11} />
-                    </div>
-                    <span className="text-[10px] font-semibold text-slate-200">
-                      {mockup.featuredAppTitle}
-                    </span>
-                  </div>
-                  <span className="px-1.5 py-0.5 rounded-full text-[8px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    {mockup.featuredAppBadge}
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+                    Multi-Tenant
                   </span>
                 </div>
 
-                {/* Music waveform visualizer */}
-                <div className="flex items-center justify-between gap-1 h-6 px-1 my-1.5 bg-black/30 rounded-lg">
-                  {[40, 75, 55, 90, 60, 100, 45, 80, 65, 95, 50, 85].map(
-                    (h, i) => (
-                      <motion.div
-                        key={i}
-                        animate={{
-                          height: [`${h * 0.3}%`, `${h}%`, `${h * 0.4}%`],
-                        }}
-                        transition={{
-                          duration: 1.2,
-                          repeat: Infinity,
-                          delay: i * 0.08,
-                          ease: "easeInOut",
-                        }}
-                        className="w-1 bg-gradient-to-t from-cyan-400 to-blue-500 rounded-full"
+                {/* Architecture Flow */}
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { icon: SiNextdotjs, label: "Next.js", sub: "Dual Portal" },
+                    { icon: SiFastapi, label: "FastAPI", sub: "Async Jobs" },
+                    { icon: SiSupabase, label: "Supabase", sub: "Postgres" },
+                  ].map(({ icon: Icon, label, sub }) => (
+                    <div
+                      key={label}
+                      className="rounded-xl bg-[#0F172A]/80 border border-white/[0.08] p-3 text-center"
+                    >
+                      <Icon size={18} className="mx-auto text-[#F8FAFC] mb-1.5" />
+                      <div className="text-xs font-semibold text-[#F8FAFC]">
+                        {label}
+                      </div>
+                      <div className="text-[10px] text-slate-400">{sub}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Shipped Capabilities */}
+                <div className="rounded-xl bg-[#0F172A]/70 border border-white/[0.06] p-3.5 space-y-2">
+                  {[
+                    "Business & CA firm role-based workspaces",
+                    "Automated GSTR-2B vs. register reconciliation",
+                    "Gemini AI risk explanations & ITC scoring",
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      className="flex items-start gap-2 text-xs text-slate-300"
+                    >
+                      <FiCheckCircle
+                        size={13}
+                        className="text-cyan-400 shrink-0 mt-0.5"
                       />
-                    ),
-                  )}
+                      <span>{item}</span>
+                    </div>
+                  ))}
                 </div>
+              </motion.div>
+            )}
 
-                <div className="flex items-center justify-between text-[9px] text-slate-300 mt-1">
-                  <span className="truncate">{mockup.featuredAppSubtitle}</span>
-                  <FiPlay size={10} className="text-cyan-400 shrink-0" />
-                </div>
-              </div>
-
-              {/* Performance Bar */}
-              <div className="bg-white/[0.03] border border-white/[0.05] rounded-xl p-2 mb-2 flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <FiActivity className="text-cyan-400" size={12} />
-                  <span className="text-[9px] text-slate-300 font-medium">
-                    {mockup.performanceLabel}
+            {activeTab === "api" && (
+              <motion.div
+                key="api"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
+                    <FiTerminal size={13} className="text-cyan-400" />
+                    <span>POST /api/v1/reconcile</span>
+                  </div>
+                  <span className="text-[11px] font-mono text-cyan-400">
+                    200 OK
                   </span>
                 </div>
-                <span className="text-[9px] font-mono text-cyan-300 font-semibold">
-                  {mockup.performanceValue}
-                </span>
-              </div>
 
-              {/* Bottom Nav Mockup */}
-              <div className="bg-[#0e1424] border border-white/[0.08] rounded-2xl h-10 flex items-center justify-around px-3 shadow-lg">
-                <div className="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 text-[10px]">
-                  <SiApple size={11} />
-                </div>
-                <div className="w-6 h-6 rounded-lg bg-white/[0.04] flex items-center justify-center text-slate-400 text-[10px]">
-                  <SiAndroid size={11} />
-                </div>
-                <div className="w-6 h-6 rounded-lg bg-white/[0.04] flex items-center justify-center text-slate-400 text-[10px]">
-                  <SiReact size={11} />
-                </div>
-              </div>
+                <pre className="rounded-xl bg-[#0F172A] border border-white/[0.08] p-3.5 text-[11px] leading-relaxed font-mono text-slate-300 overflow-x-auto">
+                  <code>{`{
+  "job": "gstr2b_audit",
+  "engine": "pandas + gemini-2.5",
+  "matched_invoices": 1482,
+  "itc_risk_flagged": 14,
+  "status": "completed",
+  "auth": "supabase_rls"
+}`}</code>
+                </pre>
 
-              {/* Home indicator */}
-              <div className="w-16 h-[3px] bg-slate-500/50 rounded-full mx-auto mt-1" />
-            </div>
+                <div className="grid grid-cols-2 gap-2.5 pt-1">
+                  <div className="rounded-xl bg-[#0F172A]/80 border border-white/[0.06] p-2.5 flex items-center gap-2.5">
+                    <FiDatabase size={15} className="text-cyan-400 shrink-0" />
+                    <div>
+                      <div className="text-xs font-semibold text-[#F8FAFC]">
+                        Row-Level Security
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        Tenant-isolated SQL
+                      </div>
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-[#0F172A]/80 border border-white/[0.06] p-2.5 flex items-center gap-2.5">
+                    <FiLayers size={15} className="text-cyan-400 shrink-0" />
+                    <div>
+                      <div className="text-xs font-semibold text-[#F8FAFC]">
+                        Async Pipelines
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        Excel / PDF / JSON
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "mobile" && (
+              <motion.div
+                key="mobile"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[11px] font-mono text-cyan-400 uppercase tracking-wider">
+                      Cross-Platform Production
+                    </p>
+                    <h3 className="text-lg font-bold text-[#F8FAFC] mt-0.5">
+                      iOS &amp; Android Apps
+                    </h3>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+                    60 FPS
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl bg-[#0F172A]/80 border border-white/[0.08] p-3">
+                    <div className="text-[11px] text-slate-400">Shipped</div>
+                    <div className="text-lg font-bold text-[#F8FAFC]">20+ Apps</div>
+                    <div className="text-[10px] text-cyan-400 mt-0.5">
+                      App Store &amp; Play
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-[#0F172A]/80 border border-white/[0.08] p-3">
+                    <div className="text-[11px] text-slate-400">Open Source</div>
+                    <div className="text-lg font-bold text-[#F8FAFC]">NPM Libs</div>
+                    <div className="text-[10px] text-cyan-400 mt-0.5">
+                      Auth &amp; Maps SDKs
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-[#0F172A]/70 border border-white/[0.06] p-3.5 flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-slate-800 text-cyan-400">
+                      <SiReact size={16} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-[#F8FAFC]">
+                        React Native + Expo
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        Reanimated 3, TypeScript, Native Modules
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Footer Stack Strip */}
+          <div className="mt-5 pt-3.5 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <span>5+ yrs production</span>
+            <span className="text-cyan-400">Web · API · AI · Mobile</span>
           </div>
-        </motion.div>
+        </div>
       </div>
-
-      {/* Floating badges */}
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.8, duration: 0.5 }}
-        className="absolute -top-3 -left-10 glass-card rounded-2xl px-3 py-2 flex items-center gap-2 border border-cyan-500/30 shadow-xl backdrop-blur-md"
-      >
-        <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-cyan-400 to-blue-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/30">
-          <FiAward size={13} />
-        </div>
-        <div>
-          <div className="text-[11px] font-bold text-white tracking-tight">
-            {mockup.badgeTop.value}
-          </div>
-          <div className="text-[9px] text-cyan-300 font-medium">
-            {mockup.badgeTop.label}
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1, duration: 0.5 }}
-        className="absolute -bottom-2 -right-6 glass-card rounded-2xl px-3 py-2 flex items-center gap-2 border border-purple-500/30 shadow-xl backdrop-blur-md"
-      >
-        <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-white shadow-md shadow-purple-500/30">
-          <SiApple size={13} />
-        </div>
-        <div>
-          <div className="text-[11px] font-bold text-white tracking-tight">
-            {mockup.badgeBottom.value}
-          </div>
-          <div className="text-[9px] text-purple-300 font-medium">
-            {mockup.badgeBottom.label}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Background ambient glow */}
-      <div className="absolute inset-0 -z-10 blur-[70px] opacity-25 bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 rounded-full scale-125 pointer-events-none" />
     </motion.div>
   );
 };
@@ -232,34 +282,34 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section className="min-h-[88vh] flex flex-col justify-center relative py-12 md:py-20">
+    <section className="min-h-[85vh] flex flex-col justify-center relative py-12 md:py-20">
       <HeroBackground />
 
       <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full pointer-events-none"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[360px] rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(56,189,248,0.08) 0%, rgba(139,92,246,0.05) 45%, transparent 70%)",
+            "radial-gradient(ellipse at center, rgba(56,189,248,0.09) 0%, rgba(139,92,246,0.05) 50%, transparent 70%)",
         }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-14">
           {/* Left Text Column */}
           <div className="flex-1 text-center lg:text-left">
-            {/* Status Pill */}
+            {/* Status Pill — single subtle live indicator */}
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.45 }}
               className="flex justify-center lg:justify-start mb-6"
             >
-              <div className="inline-flex items-center gap-2.5 bg-cyan-500/10 border border-cyan-500/25 rounded-full px-4 py-1.5 shadow-sm shadow-cyan-500/10">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+              <div className="inline-flex items-center gap-2.5 bg-cyan-500/10 border border-cyan-500/25 rounded-full px-4 py-1.5">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
                 </span>
-                <span className="text-xs font-semibold text-cyan-300 tracking-wide">
+                <span className="text-xs font-medium text-cyan-300 tracking-wide">
                   {personalInfo.statusBadge}
                 </span>
               </div>
@@ -267,37 +317,37 @@ const Hero: React.FC = () => {
 
             {/* Main Headline */}
             <motion.h1
-              className="font-sans tracking-tight leading-[1.05] mb-5"
+              className="font-display tracking-tight leading-[1.04] mb-5"
               initial="hidden"
               animate="visible"
               variants={{
                 hidden: {},
-                visible: { transition: { staggerChildren: 0.1 } },
+                visible: { transition: { staggerChildren: 0.08 } },
               }}
             >
               <motion.span
                 variants={{
-                  hidden: { opacity: 0, y: 30 },
+                  hidden: { opacity: 0, y: 24 },
                   visible: {
                     opacity: 1,
                     y: 0,
-                    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+                    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
                   },
                 }}
-                className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white"
+                className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#F8FAFC]"
               >
                 {hero.headlinePrefix}
               </motion.span>
               <motion.span
                 variants={{
-                  hidden: { opacity: 0, y: 30 },
+                  hidden: { opacity: 0, y: 24 },
                   visible: {
                     opacity: 1,
                     y: 0,
-                    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+                    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
                   },
                 }}
-                className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent"
+                className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent"
               >
                 {hero.headlineSuffix}
               </motion.span>
@@ -307,35 +357,22 @@ const Hero: React.FC = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
+              transition={{ delay: 0.3, duration: 0.45 }}
               className="flex items-center justify-center lg:justify-start gap-3 mb-6"
             >
-              <div className="h-[2px] w-8 bg-gradient-to-r from-transparent to-cyan-400 hidden sm:block" />
+              <div className="h-[1px] w-8 bg-[#334155] hidden sm:block" />
               <div className="text-lg sm:text-xl text-slate-200 font-semibold tracking-tight">
-                <AnimatedText
-                  text={hero.subheadline}
-                  delay={0.4}
-                />
+                <AnimatedText text={hero.subheadline} delay={0.3} />
               </div>
-              <div className="h-[2px] w-8 bg-gradient-to-l from-transparent to-cyan-400 hidden sm:block" />
             </motion.div>
 
             {/* Bio */}
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
+              transition={{ delay: 0.45, duration: 0.45 }}
               className="text-slate-300 text-sm sm:text-base leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0 font-normal"
             >
-              <span className="inline-flex items-center gap-1 font-semibold text-white">
-                Hi there!
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  alt="Waving hand"
-                  src="/images/waving.png"
-                  className="w-4 h-4 animate-wave inline-block"
-                />
-              </span>{" "}
               {hero.bio}
             </motion.p>
 
@@ -343,29 +380,29 @@ const Hero: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.4 }}
+              transition={{ delay: 0.6, duration: 0.35 }}
               className="flex flex-wrap gap-3.5 justify-center lg:justify-start mb-8 items-center"
             >
               <a
                 href={hero.primaryCtaLink}
-                className="inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-full text-sm font-semibold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:from-cyan-400 hover:to-blue-500 transition-all group focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="inline-flex items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-full text-sm font-semibold shadow-lg shadow-cyan-500/20 transition-all duration-200 group cursor-pointer"
               >
                 <span>{hero.primaryCtaText}</span>
                 <FiArrowRight
-                  className="group-hover:translate-x-1 transition-transform"
+                  className="group-hover:translate-x-0.5 transition-transform duration-200"
                   size={15}
                 />
               </a>
 
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-5 py-3 glass-card rounded-full text-slate-200 text-sm font-medium hover:bg-white/[0.08] hover:text-white transition-all border border-white/[0.1] focus-visible:ring-2 focus-visible:ring-cyan-400 relative"
+                className="inline-flex items-center gap-2 px-5 py-3 glass-card rounded-full text-[#F8FAFC] text-sm font-medium hover:bg-[#334155]/70 transition-colors duration-200 cursor-pointer"
                 aria-label={`Copy ${personalInfo.name}'s email address`}
               >
                 {copied ? (
                   <>
-                    <FiCheck className="text-emerald-400" size={15} />
-                    <span className="text-emerald-300 font-semibold">
+                    <FiCheck className="text-cyan-400" size={15} />
+                    <span className="text-cyan-300 font-semibold">
                       Email Copied!
                     </span>
                   </>
@@ -379,7 +416,7 @@ const Hero: React.FC = () => {
 
               <a
                 href={hero.contactCtaLink}
-                className="inline-flex items-center gap-2 px-5 py-3 text-slate-400 hover:text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-3 text-slate-300 hover:text-white text-sm font-medium transition-colors duration-200"
               >
                 {hero.contactCtaText}
               </a>
@@ -389,7 +426,7 @@ const Hero: React.FC = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.95 }}
+              transition={{ delay: 0.75 }}
               className="flex items-center gap-3 justify-center lg:justify-start"
             >
               <span className="text-xs text-slate-400 font-medium mr-1">
@@ -405,13 +442,13 @@ const Hero: React.FC = () => {
                     rel={target ? "noopener noreferrer" : undefined}
                     onClick={
                       isMail
-                        ? (e) => {
+                        ? () => {
                             copyEmailWithToast(personalInfo.email);
                           }
                         : undefined
                     }
                     aria-label={label}
-                    className={`p-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 transition-all hover:scale-105 ${hover}`}
+                    className={`p-2.5 rounded-xl border border-white/[0.1] bg-[#1E293B]/60 text-slate-300 transition-colors duration-200 cursor-pointer ${hover}`}
                   >
                     <Icon size={16} />
                   </a>
@@ -420,9 +457,9 @@ const Hero: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Right Phone Mockup */}
-          <div className="shrink-0 hidden md:block">
-            <PhoneMockup />
+          {/* Right Layered System Preview */}
+          <div className="w-full max-w-[440px] shrink-0">
+            <SystemPreview />
           </div>
         </div>
       </div>

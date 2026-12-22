@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Geist_Mono, Space_Grotesk } from "next/font/google";
 import ClientCanvas from "@/components/ui/ClientCanvas";
 import { ToastProvider } from "@/components/ui/Toast";
 import { Analytics } from "@vercel/analytics/react";
@@ -8,9 +8,17 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { personalInfo, seoConfig } from "@/data/portfolioData";
 import "./globals.css";
 
-const geist = Geist({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -90,13 +98,19 @@ export default function RootLayout({
       "https://www.linkedin.com/in/kristal-pithwa",
     ],
     knowsAbout: [
+      "Full-Stack Development",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "Supabase",
+      "PostgreSQL",
+      "AI / LLM Integration",
       "React Native",
       "iOS Development",
       "Android Development",
-      "JavaScript",
-      "TypeScript",
-      "Mobile App Architecture",
-      "Cross-platform Development",
+      "SaaS Architecture",
     ],
     workLocation: {
       "@type": "Place",
@@ -170,7 +184,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${dmSans.variable} ${geistMono.variable} scroll-smooth`}
     >
       <head>
         <script
@@ -198,7 +212,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen bg-[#060b18] text-slate-100 font-sans overflow-x-hidden selection:bg-cyan-500/20 selection:text-white antialiased">
+      <body className="min-h-screen bg-[#0F172A] text-[#F8FAFC] font-sans overflow-x-hidden selection:bg-cyan-500/20 selection:text-white antialiased">
         <ToastProvider>
           <ClientCanvas />
           <div className="noise-overlay" />
