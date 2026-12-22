@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: personalInfo.websiteUrl,
-    siteName: `${personalInfo.name} Portfolio`,
+    siteName: personalInfo.name,
     title: `${personalInfo.name} | ${personalInfo.role}`,
     description: seoConfig.description,
   },
@@ -85,6 +85,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: personalInfo.name,
+    alternateName: `${personalInfo.name} Portfolio`,
+    url: personalInfo.websiteUrl,
+  };
+
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -150,14 +158,14 @@ export default function RootLayout({
       {
         "@type": "ListItem",
         position: 2,
-        name: "About",
-        item: `${personalInfo.websiteUrl}#about`,
+        name: "Work",
+        item: `${personalInfo.websiteUrl}#work`,
       },
       {
         "@type": "ListItem",
         position: 3,
-        name: "Work",
-        item: `${personalInfo.websiteUrl}#work`,
+        name: "About",
+        item: `${personalInfo.websiteUrl}#about`,
       },
       {
         "@type": "ListItem",
@@ -187,6 +195,10 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${dmSans.variable} ${geistMono.variable} scroll-smooth`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

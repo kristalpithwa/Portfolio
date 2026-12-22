@@ -998,11 +998,10 @@ export const PROJECTS: Project[] = [
  * 🔎 SEO & Metadata Settings
  */
 export const seoConfig = {
-  title:
-    "Kristal Pithwa | Senior Mobile & Full-Stack AI Engineer | React Native & Next.js",
-  titleTemplate: "%s | Mobile & Full-Stack AI Engineer | Kristal Pithwa",
+  title: "Kristal Pithwa | Full-Stack AI & Mobile Engineer",
+  titleTemplate: "%s | Kristal Pithwa",
   description:
-    "Kristal Pithwa is a Senior Mobile & Full-Stack AI Engineer with 5+ years of experience shipping 20+ React Native iOS/Android apps and full-stack AI SaaS platforms using Next.js, FastAPI, Supabase, and Gemini AI.",
+    "Senior Full-Stack AI & Mobile Engineer with 5+ years shipping 20+ React Native apps and AI SaaS platforms using Next.js, FastAPI, Supabase & Gemini AI.",
   keywords: [
     "React Native developer",
     "Full-Stack AI engineer",
